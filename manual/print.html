@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MoSnip manual</title>
+<meta name="claude:search" content="One-page illustrated manual for MoSnip, a small Windows screenshot tool. Covers the shortcut keys, the floating button, marking up a snip, auto-capture for webinars, where files go, tidying duplicates, and the story behind it. Styled as a Miami art deco travel poster in pink, orange and teal. Also a user guide or cheat sheet for a snipping tool.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Righteous&display=swap">
+<style>
+:root{color-scheme:light;--pink:#ff5f8f;--orange:#ff8a5b;--sun:#ffd166;--sea:#0c7d7a;--teal:#19b5b0;--ink:#2b1038}
+*{box-sizing:border-box;min-width:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Righteous,"Segoe UI Black",sans-serif;font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(27px,3.4vw,38px);margin-bottom:14px}h3{font-size:19px;margin-bottom:4px}p{margin:0 0 10px;max-width:66ch}
+.band{padding:clamp(28px,3.6vw,48px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+header{position:relative;background:#4d1f3d;overflow:hidden}header svg{display:block;width:100%;height:clamp(400px,46vw,560px)}
+.hero{position:absolute;inset:0;display:flex;align-items:center;padding:0 max(5vw,16px);color:#fff}.hero div{width:min(43%,500px)}
+.hero h1{font-size:clamp(46px,8vw,92px)}.hero p{font-size:clamp(17px,1.9vw,22px);line-height:1.35;margin-top:14px;font-weight:500}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+table{width:100%;border-collapse:collapse}td{padding:9px 0;border-bottom:2px solid #ffe0e8;vertical-align:middle}td:first-child{width:46%;padding-right:12px}
+kbd{display:inline-block;font:700 14px Figtree,sans-serif;background:var(--ink);color:#fff;border-radius:6px;padding:3px 9px;margin:2px 0}
+.states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}.states svg{width:58px;height:58px;display:block;margin-bottom:8px}.states p{margin:0;font-size:15px;line-height:1.4}
+.sea{background:var(--sea);color:#fff}.sea ol{margin:0 0 14px;padding-left:22px}.sea li{margin-bottom:7px}.sea svg{width:100%;height:auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px;border-top:2px solid #4fb0ab;padding-top:18px}.facts b{display:block;font:400 30px/1.1 Righteous,sans-serif;color:var(--sun)}.facts span{font-size:15px;line-height:1.35;display:block}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.tree{font:500 14px/1.65 Consolas,monospace;margin:0;overflow-x:auto;white-space:pre}
+.pink{background:var(--pink)}.pink .in{align-items:center}.big{display:grid;gap:12px}.bar b{font:400 34px/1 Righteous,sans-serif;display:block}.bar i{display:block;height:20px;background:var(--ink);margin:5px 0 3px}.bar.me i{background:var(--sun)}
+footer{background:var(--sun);font-weight:500}footer p{margin:0;max-width:none}
+@media(max-width:760px){.two,.three{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{position:static;padding-block:30px 22px}.hero div{width:100%}header{display:flex;flex-direction:column-reverse}header svg{height:330px}}
+@page{size:11in 17in;margin:0}
+@media print{body{font-size:16px;line-height:1.42;zoom:.79}.band{padding:22px 70px}header{display:block}header svg{height:482px}.hero{position:absolute;padding:0 70px;align-items:center}.hero div{width:43%}.hero h1{font-size:82px}.hero p{font-size:19px}h2{font-size:29px;margin-bottom:10px}
+.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.facts{grid-template-columns:repeat(4,minmax(0,1fr))}td{padding:6px 0}.states p,.facts span{font-size:14px}.band,header{break-inside:avoid}}
+</style></head><body>
+<header><svg viewBox="0 0 1200 560" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Miami beach at sunset, dimmed except for a selected area around the sun and a lifeguard tower">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2477f"/><stop offset=".55" stop-color="#ff7d7a"/><stop offset="1" stop-color="#ffb45e"/></linearGradient>
+<linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2cc4bd"/><stop offset="1" stop-color="#0c7d7a"/></linearGradient>
+<g id="scene"><path fill="url(#sky)" d="M0 0h1200v350H0z"/>
+<path fill="#ffd9a0" opacity=".55" d="M520 118h300a12 12 0 0 1 0 24H520a12 12 0 0 1 0-24zM960 92h190a10 10 0 0 1 0 20H960a10 10 0 0 1 0-20zM80 170h230a11 11 0 0 1 0 22H80a11 11 0 0 1 0-22z"/>
+<circle cx="800" cy="330" r="128" fill="#ffd166"/><path fill="#ff9f63" d="M664 262h272v8H664zM664 286h272v11H664zM664 313h272v14H664z"/>
+<path fill="#b83a72" d="M0 350v-70h44v-34h50v-26h36v26h50v46h46v-78h12v-22h34v22h12v78h52v-38h60v38h40v58z"/><path fill="#ff9db4" d="M12 292h20v6H12zM12 306h20v6H12zM56 262h26v6H56zM56 278h26v6H56zM104 236h14v90h-14zM140 262h28v6h-28zM238 210h34v6h-34zM238 226h34v6h-34zM238 242h34v6h-34zM300 306h30v6h-30zM352 268h36v6h-36zM352 284h36v6h-36z"/>
+<path fill="url(#wat)" d="M0 350h1200v130H0z"/><path fill="#ffd166" d="M716 364h168v7H716zM738 384h124v7H738zM700 404h200v7H700zM756 424h88v7h-88z"/><path fill="#7fe3dd" d="M80 380h120v5H80zM330 404h150v5H330zM1010 372h140v5h-140zM940 436h120v5H940z"/>
+<path fill="#ffe3b8" d="M0 480q220-44 520-22t680-8v110H0z"/><path fill="#f7c58d" d="M900 494q150-24 300-12v78H820z"/>
+<g><path fill="#7a2a57" d="M944 392h10l-20 108h-12zM1052 392h10l22 108h-12zM998 392h10v108h-10z"/><path fill="#fff" d="M916 380h176v14H916z"/><path fill="#19b5b0" d="M938 300h132v80H938z"/><path fill="#0c7d7a" d="M1026 300h44v80h-44z"/><path fill="#ff5f8f" d="M922 300l24-34h116l24 34z"/><path fill="#c93a6c" d="M1022 266h40l24 34h-56z"/><path fill="#ffd166" d="M956 318h36v34h-36z"/><path fill="#fff" d="M1006 322h18v58h-18zM916 352h6v28h-6zM1086 352h6v28h-6zM916 350h22v6h-22zM1070 350h22v6h-22zM1000 226h5v40h-5z"/><path fill="#ff5f8f" d="M1005 226l38 11-38 11z"/><path fill="#a8325f" opacity=".35" d="M900 500h200l60 18H880z"/></g>
+<g fill="none" stroke="#5e1f4c" stroke-linecap="round"><path stroke-width="13" d="M600 508q-16-130 22-236"/><path stroke-width="11" d="M1166 520q-6-150-30-300"/></g>
+<g fill="#5e1f4c"><path d="M622 274q-60-46-112-6 60-16 112 6zM622 274q-46-72-98-52 58 10 98 52zM622 274q0-80 58-88-42 34-58 88zM622 274q56-58 108-22-58-4-108 22zM622 274q66-22 98 32-46-32-98-32zM622 274q-58 0-78 54 32-40 78-54z"/><path d="M1136 222q-60-46-112-6 60-16 112 6zM1136 222q-46-72-98-52 58 10 98 52zM1136 222q0-80 58-88-42 34-58 88zM1136 222q56-58 108-22-58-4-108 22zM1136 222q66-22 98 32-46-32-98-32zM1136 222q-58 0-78 54 32-40 78-54z"/></g></g></defs>
+<use href="#scene"/><path fill="#2b1038" fill-opacity=".68" fill-rule="evenodd" d="M0 0h1200v560H0zM656 178v344h456V178z"/>
+<g fill="none" stroke="#fff" stroke-width="9"><path d="M700 178h-44v44M1068 178h44v44M700 522h-44v-44M1068 522h44v-44"/></g><path fill="none" stroke="#fff" stroke-width="2" d="M656 178h456v344H656z"/>
+<path fill="#19b5b0" d="M656 140h126v28H656z"/><text x="719" y="160" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="16" fill="#1c0a26">456 × 344</text></svg>
+<div class="hero"><div><h1>MoSnip</h1><p>A tiny Windows snipping tool that’s there the moment you press the key. Drag, let go, paste.</p></div></div></header>
+
+<section class="band"><div class="in two"><div><h2>Press, drag, paste</h2><table>
+<tr><td><kbd>Print Screen</kbd> or <kbd>F8</kbd></td><td>Drag a box around anything, across any of your screens</td></tr>
+<tr><td><kbd>Ctrl</kbd> + either key</td><td>The same area again, no dragging</td></tr>
+<tr><td><kbd>Shift</kbd> + either key</td><td>The whole screen your mouse is on</td></tr>
+<tr><td><kbd>Alt</kbd> + either key</td><td>Just the window you’re working in</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Changed your mind</td></tr></table>
+<p style="margin-top:12px">Every snip goes to your clipboard and is saved as a file. If Ctrl or Alt with Print Screen wakes another app, use F8.</p></div>
+<div><h2>The little sunset</h2><div class="states" id="st"></div><p style="margin:16px 0 0">Right-click it for everything else: a 2, 3 or 5 second delay, a different extra key, Start with Windows.</p></div></div></section>
+
+<section class="band sea"><div class="in"><div class="two" style="align-items:center"><div><h2>Auto-capture for webinars</h2><ol>
+<li>Right-click the sunset and choose <b>Start auto-capture</b>.</li><li>Drag over <b>just the slide</b>. That’s the part it watches.</li><li>Get on with listening. Each new slide saves the whole window, chat and all.</li><li>Right-click and choose <b>Stop</b> when you’re done.</li></ol>
+<p>It looks once a second and waits for the slide to hold still. Webcam tiles are ignored, and whatever sits on top of the window never gets into a shot.</p>
+<p><b>Two habits help:</b> give the webinar its own browser window, and keep a corner of it showing. A browser stops drawing a page that’s completely covered.</p></div>
+<svg viewBox="0 0 520 330" role="img" aria-label="A webinar window: the slide is outlined as the watched area, and the whole window including chat is what gets saved"><path fill="#095c5a" d="M22 26h486v300H22z"/><path fill="#fff" d="M10 12h486v300H10z"/><path fill="#2b1038" d="M10 12h486v26H10z"/><g fill="#ff5f8f"><circle cx="26" cy="25" r="5"/></g><circle cx="42" cy="25" r="5" fill="#ffd166"/><circle cx="58" cy="25" r="5" fill="#19b5b0"/>
+<path fill="#ffe9ee" d="M26 54h318v242H26z"/><path fill="#ff5f8f" d="M50 82h150v18H50z"/><path fill="#2b1038" d="M50 124h190v9H50zM50 148h160v9H50zM50 172h206v9H50zM50 196h140v9H50z"/><path fill="#ffb45e" d="M268 70h60v44h-60z"/><circle cx="298" cy="86" r="9" fill="#7a2a57"/><path fill="#7a2a57" d="M280 114q18-26 36 0z"/>
+<g fill="#cfe9e7"><path d="M360 60h120v14H360zM360 84h96v14h-96zM360 108h112v14H360zM360 132h80v14h-80zM360 156h120v14H360zM360 180h100v14H360zM360 204h116v14H360zM360 228h88v14h-88z"/></g>
+<path fill="none" stroke="#e01020" stroke-width="4" stroke-dasharray="11 7" d="M26 54h318v242H26z"/><path fill="#e01020" d="M40 256h190v28H40z"/><text x="135" y="275" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="15" fill="#fff">You drag over this</text><text x="420" y="282" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="15" fill="#2b1038">Saved too</text></svg></div>
+<div class="facts"><div><b>5 seconds</b><span>shortest gap between two shots</span></div><div><b>300 shots</b><span>then it stops itself</span></div><div><b>30 minutes</b><span>of nothing new also stops it</span></div><div><b>Clipboard</b><span>never touched, so your copy and paste is safe</span></div></div></div></section>
+
+<section class="band"><div class="in three"><div><h2>Mark it up</h2><p>Click the orange pencil after a snip. Pen, highlighter, box, circle, arrow and text, in three colors and three sizes.</p><p>It saves and copies as you draw, so paste any time. <b>Save as</b> puts a second copy wherever you like. Esc removes every mark.</p></div>
+<div><h2>Find it later</h2><pre class="tree">Pictures\Snips\2026-12\
+  2026-12-20\
+    14-07-32 Budget.png
+  2026-12-20 AI Webinar\
+    001 +00h00m01s.png
+    002 +00h04m18s.png</pre><p style="margin-top:10px">Dated folders by default, or one named folder for a <b>session</b>. Webinar files carry the time since you started, to match a transcript.</p></div>
+<div><h2>Tidy it up</h2><p>Caught one slide three times as its bullets appeared? Right-click, <b>Tidy a session</b>, and pick the folder. The fullest shot stays and the rest move to <b>Set aside</b>. Nothing is deleted.</p><p><b>Too many shots, or too few?</b> Change the auto-capture sensitivity. High notices a single new bullet.</p></div></div></section>
+
+<section class="band pink"><div class="in two"><div><h2>Why it exists</h2><p>I take screenshots all day: slides in webinars, bugs in things I’m building. The built-in tool kept opening late, or not at all, and it was worst in webinars.</p><p>So I made the one I wanted, working with Claude Code. The rule was speed first, then a light footprint, then looks. There’s no account, and it doesn’t send your snips anywhere. It’s named after me, and it wears a Miami sunset because that’s home.</p></div>
+<div class="big"><div class="bar"><b>208 MB</b><i></i>Windows Snipping Tool, in memory</div><div class="bar me"><b>37 MB</b><i style="width:18%"></i>MoSnip, waiting for you</div><p style="margin:0;font-size:14px">One reading each on my laptop, December 2026. The whole program is a single 62 KB file.</p></div></div></section>
+<footer class="band" style="padding-block:20px"><div class="in"><p>MoSnip, by Mo Deis. Miami, 2026. Written in C# for Windows 10 and 11.</p></div></footer>
+<script>{const sun='<path fill="#ff5f8f" d="M0 0h64v24H0z"/><path fill="#ff8a5b" d="M0 24h64v14H0z"/><path fill="#ffd166" d="M20 38a12 12 0 0 1 24 0z"/><path fill="#19b5b0" d="M0 38h64v26H0z"/><path fill="none" stroke="#fff" stroke-width="5" d="M12 24V12h12M52 40v12H40"/>';
+const S=[[sun,'Click to snip','Drag it anywhere. It fades until you need it.'],['<path fill="#109648" d="M0 0h64v64H0z"/><path fill="none" stroke="#fff" stroke-width="8" d="M16 34l12 12 22-26"/>','Got it','A green tick after every snip.'],['<path fill="#d66c00" d="M0 0h64v64H0z"/><path stroke="#fff" stroke-width="10" d="M26 38l20-20"/><path fill="#fff" d="M14 50l4-14 10 10z"/>','Mark it up','The pencil waits nine seconds. Click it to draw.'],[sun+'<circle cx="48" cy="16" r="16" fill="#fff"/><circle cx="48" cy="16" r="12" fill="#e01020"/>','Auto-capture is on','A red dot, so you never forget.']];
+document.getElementById('st').innerHTML=S.map(s=>`<div><svg viewBox="0 0 64 64" aria-hidden="true">${s[0]}</svg><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('')}</script>
+</body></html>

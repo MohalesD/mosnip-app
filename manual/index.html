@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MoSnip manual</title>
+<meta name="claude:search" content="Interactive manual for MoSnip, a small Windows screenshot tool. The page works like the tool: drag on a Miami beach to take a real snip, draw on it, save it, run a pretend webinar with auto-capture, tidy duplicates and browse the folders. Art deco travel poster style in pink, orange and teal. A user guide and playable demo.">
+<meta name="description" content="How to use MoSnip, a tiny Windows snipping tool, on a page that works like one.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Righteous&display=swap">
+<style>
+:root{color-scheme:light;--pink:#ff5f8f;--orange:#ff8a5b;--sun:#ffd166;--sea:#0c7d7a;--teal:#19b5b0;--ink:#2b1038;--pop:cubic-bezier(.2,1.5,.4,1);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Righteous,"Segoe UI Black",sans-serif;font-weight:400;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:12px}h3{font-size:20px;margin-bottom:4px}p{margin:0 0 12px;max-width:62ch}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}.sea :focus-visible,.hero :focus-visible{outline-color:var(--sun)}
+.band{padding:clamp(44px,6vw,84px) max(5vw,18px)}.in{max-width:1180px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4.5vw,64px);align-items:start}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;transition:transform .18s var(--ease),background .18s,box-shadow .18s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 rgb(43 16 56/.25)}.btn:active{transform:translateY(1px);box-shadow:none}.btn.sunny{background:var(--sun);color:var(--ink)}.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}.btn.line:hover{background:rgb(255 255 255/.14)}
+.btn.ok{background:#109648;color:#fff}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+/* Tooltips */
+[data-tip]{cursor:help}button[data-tip],a[data-tip]{cursor:pointer}.dfn{border-bottom:2px dotted currentColor}
+#tip{position:fixed;z-index:90;left:0;top:0;max-width:min(290px,calc(100vw - 24px));padding:11px 14px;border-radius:10px;background:var(--ink);color:#fff;font-size:15px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .15s;box-shadow:0 0 0 3px var(--sun)}#tip.on{opacity:1}
+/* Hero */
+header{position:relative;background:#4d1f3d;overflow:hidden;user-select:none}#beach{display:block;width:100%;height:clamp(440px,50vw,640px);cursor:crosshair}
+.hero{position:absolute;inset:0;display:flex;align-items:center;padding:0 max(5vw,18px);color:#fff;pointer-events:none}.hero>div{width:min(42%,500px)}
+.hero h1{font-size:clamp(52px,8.4vw,104px);width:max-content}.hero p{font-size:clamp(18px,1.9vw,23px);line-height:1.35;margin:14px 0 20px;font-weight:500}.hero .btn{pointer-events:auto}
+.back{position:absolute;z-index:3;top:18px;left:max(5vw,18px);padding:10px 16px;border-radius:99px;background:var(--ink);font-weight:700;font-size:15px;text-decoration:none;color:#fff;transition:background .2s}.back:hover{background:#000}
+header.armed{box-shadow:inset 0 0 0 5px var(--sun)}header.armed #beach{touch-action:none}
+#beach .o{transform-box:view-box}
+@keyframes sway{0%,to{transform:rotate(-1.1deg)}50%{transform:rotate(1.5deg)}}@keyframes leaf{0%,to{transform:rotate(-2deg)}50%{transform:rotate(3.2deg)}}
+@keyframes gust{0%{transform:rotate(0)}18%{transform:rotate(7deg)}36%{transform:rotate(-3deg)}56%{transform:rotate(4deg)}78%{transform:rotate(-1deg)}to{transform:rotate(0)}}
+@keyframes glint{0%,to{transform:translateX(-7px)}50%{transform:translateX(9px)}}@keyframes drift{0%,to{transform:translateX(-16px)}50%{transform:translateX(22px)}}
+@keyframes flag{0%,to{transform:skewY(-5deg) scaleX(1)}50%{transform:skewY(8deg) scaleX(.88)}}@keyframes tide{0%,to{transform:translate(-14px,2px)}50%{transform:translate(12px,-5px)}}
+.sway{animation:sway 7s ease-in-out infinite}.gust{animation:gust 3.6s ease-out .2s 1}.leaf{animation:leaf 4.6s ease-in-out infinite}.glint{animation:glint 5s ease-in-out infinite}.drift{animation:drift 26s ease-in-out infinite}.flag{animation:flag 1.9s ease-in-out infinite}.tide{animation:tide 6.5s ease-in-out infinite}
+/* The floating button */
+#sun{position:fixed;z-index:60;right:max(18px,env(safe-area-inset-right));bottom:20px;width:62px;height:62px;border-radius:12px;overflow:visible;opacity:.62;transition:opacity .25s,transform .25s var(--pop);touch-action:manipulation}
+#sun:hover,#sun:focus-visible,#sun.busy{opacity:1;transform:scale(1.08)}#sun:active{transform:scale(.95)}#sun svg{display:block;width:100%;height:100%;border-radius:10px;box-shadow:0 3px 14px rgb(43 16 56/.4)}
+#sun.pop svg{animation:pop .4s var(--pop)}@keyframes pop{0%{transform:scale(.55)}}
+.fly{position:fixed;z-index:70;pointer-events:none;border:3px solid #fff;box-shadow:0 8px 30px rgb(0 0 0/.35)}
+#flash{position:fixed;inset:0;background:#fff;z-index:80;pointer-events:none;opacity:0}#flash.go{animation:fl .3s ease-out}@keyframes fl{0%{opacity:.7}}
+#say{position:fixed;z-index:65;right:92px;bottom:24px;max-width:min(330px,calc(100vw - 116px));background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.4;opacity:0;transform:translateX(12px);transition:.25s var(--ease);pointer-events:none}#say.on{opacity:1;transform:none}
+#menu{position:fixed;z-index:75;right:18px;bottom:92px;width:min(336px,calc(100vw - 36px));max-height:calc(100vh - 120px);overflow:auto;background:#f9f6fb;border-radius:10px;box-shadow:0 10px 40px rgb(43 16 56/.45);padding:6px;font:15px/1.3 "Segoe UI",Figtree,sans-serif}#menu[hidden]{display:none}
+#menu button{display:grid;grid-template-columns:20px 1fr auto;gap:8px;width:100%;padding:9px 10px;border-radius:6px;align-items:center;min-height:38px}#menu button:hover,#menu button:focus-visible{background:#ffdfe8}#menu small{color:#6b5674;font-size:13px}#menu hr{border:0;border-top:1px solid #ddd2e2;margin:5px 8px}#menu .sub{padding-left:20px}#menu .sub[hidden]{display:none}#menu .why{padding:10px;margin:4px;border-radius:6px;background:var(--ink);color:#fff;font-size:14px;line-height:1.4}
+/* Keys */
+.keys{display:grid;gap:8px;margin:20px 0 16px}.key{display:grid;grid-template-columns:minmax(0,212px) 1fr;gap:14px;align-items:center;width:100%;padding:10px 14px 10px 10px;border-radius:12px;background:#fff0f4;transition:background .18s,transform .18s var(--ease)}.key:hover{background:#ffdbe5;transform:translateX(5px)}.key.next{box-shadow:0 0 0 3px var(--ink);animation:nudge .5s ease-in-out 3}@keyframes nudge{50%{transform:translateX(9px)}}.key[aria-pressed=true]{background:var(--sun)}
+kbd{display:inline-block;font:700 14px Figtree,sans-serif;background:var(--ink);color:#fff;border-radius:7px;padding:5px 10px;box-shadow:0 3px 0 #000;transition:.1s}.key:active kbd,.key.hit kbd{transform:translateY(3px);box-shadow:none}
+.desk{width:100%;height:auto;display:block;border-radius:14px;background:#4d1f3d}.desk .scr{cursor:pointer}#dcur{transition:transform .5s var(--ease)}
+.cap{min-height:3.1em;margin:12px 0 0;font-weight:500}
+.states{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}.state{display:flex;flex-direction:column;align-items:flex-start;padding:18px;border-radius:14px;background:#e6f7f6;transition:background .2s,transform .2s var(--ease)}.state:hover{background:#c9efec;transform:translateY(-4px)}.state svg{width:58px;height:58px;border-radius:9px;display:block;margin-bottom:12px;transition:transform .3s var(--pop)}.state:hover svg{transform:rotate(-6deg) scale(1.1)}.state span{display:block;font-size:15px;line-height:1.4}
+/* Webinar */
+.sea{background:var(--sea);color:#fff}.win{border-radius:12px;overflow:hidden;background:#fff;color:var(--ink);box-shadow:10px 10px 0 #095c5a}.bar{display:flex;gap:7px;align-items:center;background:var(--ink);color:#fff;padding:9px 14px;font-size:14px}.bar i{width:11px;height:11px;border-radius:50%}.bar b{margin-left:auto;font:400 17px Righteous,sans-serif;font-variant-numeric:tabular-nums}
+.room{display:grid;grid-template-columns:minmax(0,1fr) 27%;gap:10px;padding:10px}.stage{position:relative;outline:0 dashed #e01020;transition:outline-width .2s}.on .stage{outline:4px dashed #e01020;outline-offset:-2px}
+.slide{color:var(--ink);container-type:inline-size;aspect-ratio:16/10;background:#ffe9ee;overflow:hidden;position:relative}.slide>div{padding:6cqw 7cqw}.slide h4{font:400 8cqw/1.1 Righteous,sans-serif;margin:0 0 4cqw;max-width:66cqw}.slide ul{margin:0;padding-left:6cqw;font-size:5cqw;line-height:1.75;font-weight:500}.slide.t{background:var(--pink)}.slide.t h4{font-size:11cqw;padding-top:18cqw;max-width:84cqw}.slide.c{background:#e6f7f6}.slide .g{display:flex;align-items:end;gap:4cqw;height:30cqw}.slide .g i{flex:1;background:var(--teal)}.slide .g i:last-child{background:var(--pink)}
+.stage .new{animation:pop .35s var(--pop)}.cam{position:absolute;right:3%;top:5%;width:19%;aspect-ratio:4/3;background:#ffb45e;overflow:hidden;border-radius:4px}.cam svg{width:100%;height:100%;display:block}.on .cam svg{animation:nod 1.3s ease-in-out infinite}@keyframes nod{0%,to{transform:translate(-4%,2%) rotate(-3deg)}50%{transform:translate(5%,-2%) rotate(4deg)}}
+.chat{overflow:hidden;font-size:13px;line-height:1.3;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;height:0;min-height:100%}.chat p{margin:0;background:#cfe9e7;border-radius:6px;padding:5px 8px;overflow-wrap:anywhere}
+.seg{display:inline-flex;border-radius:99px;box-shadow:inset 0 0 0 2px #fff;padding:4px}.seg button{min-height:38px;padding:0 16px;border-radius:99px;font-weight:700;transition:background .18s,color .18s}.seg button:hover{background:rgb(255 255 255/.18)}.seg button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.shots{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;min-height:122px}.shot{width:142px;white-space:nowrap;transition:transform .5s var(--ease),opacity .5s;font-size:13px}.shot .slide{white-space:normal;border-radius:5px;margin-bottom:5px;box-shadow:0 0 0 2px #fff}.shot.fresh{animation:pop .45s var(--pop)}.aside{margin-top:18px;padding:14px 16px;border-radius:12px;background:#095c5a}.aside .shots{min-height:0}.aside .shot{opacity:.75}.empty{opacity:.8;align-self:center;margin:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:44px}.fact{position:relative;padding:22px 20px;display:grid;align-content:start;transition:background .2s}.fact:hover{background:#095c5a}.fact b{display:block;font:400 clamp(27px,2.7vw,35px)/1.1 Righteous,sans-serif;color:var(--sun)}.fact span{font-size:15px;line-height:1.35;display:block;margin-top:4px}
+.fact::before,.fact::after{content:"";position:absolute;width:26px;height:26px;border:4px solid #fff;transition:.5s var(--pop)}.fact::before{left:0;top:0;border-right:0;border-bottom:0}.fact::after{right:0;bottom:0;border-left:0;border-top:0}.js .fact:not(.snap)::before{transform:translate(-30px,-30px);opacity:0}.js .fact:not(.snap)::after{transform:translate(30px,30px);opacity:0}.js .fact:not(.snap) b,.js .fact:not(.snap) span{opacity:0}.fact.snap{animation:shut .45s ease-out}@keyframes shut{0%{background:#fff}}.fact:hover::before{transform:translate(5px,5px)}.fact:hover::after{transform:translate(-5px,-5px)}
+/* Markup */
+.tools{display:flex;flex-wrap:wrap;gap:8px 16px;padding:10px;background:var(--ink);color:#fff;border-radius:12px 12px 0 0}.tools div{display:flex;flex-wrap:wrap;gap:4px}.tools button{min-height:40px;padding:0 12px;border-radius:7px;font-size:15px;font-weight:500;transition:background .15s}.tools button:hover{background:#573166}.tools button[aria-pressed=true]{background:var(--sun);color:var(--ink);font-weight:700}.tools .c::before{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff;margin-right:8px;vertical-align:-2px}
+.board{position:relative;background:#e9dff0;border-radius:0 0 12px 12px;padding:14px;display:grid;place-items:center;min-height:240px}#pad{max-width:100%;max-height:520px;display:block;touch-action:none;cursor:crosshair;background:#fff;box-shadow:0 4px 18px rgb(43 16 56/.25)}#type{position:absolute;font:700 20px "Segoe UI",sans-serif;background:rgb(255 255 255/.85);border:2px dashed var(--ink);padding:2px 6px;width:190px}
+/* Files */
+.files{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border-radius:14px;overflow:hidden;background:#fff6dd}.tree{padding:18px;font-size:16px}.tree ul{list-style:none;margin:0;padding-left:20px}.tree>ul{padding:0}.tree button{display:flex;gap:9px;align-items:center;min-height:38px;padding:4px 9px;border-radius:7px;width:100%;transition:background .15s;overflow-wrap:anywhere}.tree button:hover{background:#ffe6a6}.tree button[aria-current=true]{background:var(--sun);font-weight:700}.tree button::before{content:"";flex:none;width:18px;height:14px;border-radius:2px;background:var(--teal)}.tree .d::before{background:var(--orange);clip-path:polygon(0 0,45% 0,55% 18%,100% 18%,100% 100%,0 100%)}.tree .d[aria-expanded=false]+ul{display:none}.view{background:#ffe6a6;padding:18px;display:flex;flex-direction:column;gap:12px}.view .slide,.view canvas,.view svg{width:100%;height:auto;border-radius:6px;display:block}.view p{margin:0;font-size:15px}
+/* Memory */
+main{overflow-x:clip}.pink{background:var(--pink)}.float{width:100%;height:auto;display:block;overflow:visible}.ball{cursor:pointer}.ball g{animation:bob 4.5s ease-in-out infinite}.ball.b2 g{animation-duration:2.9s}@keyframes bob{0%,to{transform:translateY(-4px) rotate(-3deg)}50%{transform:translateY(6px) rotate(4deg)}}.ball g{transform-box:fill-box;transform-origin:center}.ball.dunk{animation:dunk 1.5s ease-out}@keyframes dunk{0%{transform:none}22%{transform:translateY(74px)}45%{transform:translateY(-58px)}64%{transform:translateY(20px)}82%{transform:translateY(-9px)}to{transform:none}}.ball.b1.dunk{animation-name:sink}@keyframes sink{0%{transform:none}35%{transform:translateY(34px)}70%{transform:translateY(-5px)}to{transform:none}}.ball:hover{filter:brightness(1.06)}
+.nums{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-top:8px}.nums b{display:block;font:400 clamp(32px,4vw,46px)/1.1 Righteous,sans-serif}
+footer{background:var(--sun);font-size:15px}footer p{margin:0 0 6px;max-width:90ch}
+@media(max-width:860px){.two,.files{grid-template-columns:minmax(0,1fr)}.states,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}header{display:flex;flex-direction:column}#beach{height:360px}.hero{position:static;padding-block:26px 30px}.hero>div{width:100%}.key{grid-template-columns:minmax(0,1fr);gap:6px}.chat{font-size:11px}#sun{width:54px;height:54px}#say{right:80px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .fact:not(.snap) :is(b,span){opacity:1}}
+.touch{display:none}@media(hover:none){.touch{display:inline}.mouse{display:none}}
+.state b{display:block;font:400 20px/1.1 Righteous,sans-serif;margin-bottom:4px}.shutter{fill:#fff;stroke:none;opacity:0;animation:fl .35s ease-out}
+</style></head><body>
+<header id="top"><a class="back" href="https://mohales-deis.vercel.app/playthings/">&larr; Playthings</a>
+<svg id="beach" viewBox="0 0 1200 560" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Miami beach at sunset, dimmed except for a selected area. Drag to select a different one."><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2477f"/><stop offset=".55" stop-color="#ff7d7a"/><stop offset="1" stop-color="#ffb45e"/></linearGradient><linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2cc4bd"/><stop offset="1" stop-color="#0c7d7a"/></linearGradient></defs>
+<g id="scene"><path fill="url(#sky)" d="M0 0h1200v350H0z"/>
+<path class="drift" style="animation-delay:-0.0s" fill="#ffd9a0" opacity=".55" d="M520 118h300a12 12 0 0 1 0 24H520a12 12 0 0 1 0-24z"/><path class="drift" style="animation-delay:-9.0s" fill="#ffd9a0" opacity=".55" d="M960 92h190a10 10 0 0 1 0 20H960a10 10 0 0 1 0-20z"/><path class="drift" style="animation-delay:-18.0s" fill="#ffd9a0" opacity=".55" d="M80 170h230a11 11 0 0 1 0 22H80a11 11 0 0 1 0-22z"/>
+<circle cx="800" cy="330" r="128" fill="#ffd166"/><path fill="#ff9f63" d="M664 262h272v8H664zM664 286h272v11H664zM664 313h272v14H664z"/>
+<path fill="#b83a72" d="M0 350v-70h44v-34h50v-26h36v26h50v46h46v-78h12v-22h34v22h12v78h52v-38h60v38h40v58z"/><path fill="#ff9db4" d="M12 292h20v6H12zM12 306h20v6H12zM56 262h26v6H56zM56 278h26v6H56zM104 236h14v90h-14zM140 262h28v6h-28zM238 210h34v6h-34zM238 226h34v6h-34zM238 242h34v6h-34zM300 306h30v6h-30zM352 268h36v6h-36zM352 284h36v6h-36z"/>
+<path fill="url(#wat)" d="M0 350h1200v130H0z"/><path class="glint" style="animation-delay:-0.0s" fill="#ffd166" d="M716 364h168v7H716z"/><path class="glint" style="animation-delay:-1.3s" fill="#ffd166" d="M738 384h124v7H738z"/><path class="glint" style="animation-delay:-2.6s" fill="#ffd166" d="M700 404h200v7H700z"/><path class="glint" style="animation-delay:-3.9s" fill="#ffd166" d="M756 424h88v7h-88z"/><path class="glint" style="animation-delay:-0.0s" fill="#7fe3dd" d="M80 380h120v5H80z"/><path class="glint" style="animation-delay:-1.3s" fill="#7fe3dd" d="M330 404h150v5H330z"/><path class="glint" style="animation-delay:-2.6s" fill="#7fe3dd" d="M1010 372h140v5h-140z"/><path class="glint" style="animation-delay:-3.9s" fill="#7fe3dd" d="M940 436h120v5H940z"/>
+<path class="tide" fill="#c8f4ee" opacity=".75" d="M-40 474q250-48 560-22t720-8v40H-40z"/><path fill="#ffe3b8" d="M0 480q220-44 520-22t680-8v110H0z"/><path fill="#f7c58d" d="M900 494q150-24 300-12v78H820z"/>
+<g><path fill="#7a2a57" d="M944 392h10l-20 108h-12zM1052 392h10l22 108h-12zM998 392h10v108h-10z"/><path fill="#fff" d="M916 380h176v14H916z"/><path fill="#19b5b0" d="M938 300h132v80H938z"/><path fill="#0c7d7a" d="M1026 300h44v80h-44z"/><path fill="#ff5f8f" d="M922 300l24-34h116l24 34z"/><path fill="#c93a6c" d="M1022 266h40l24 34h-56z"/><path fill="#ffd166" d="M956 318h36v34h-36z"/><path fill="#fff" d="M1006 322h18v58h-18zM916 352h6v28h-6zM1086 352h6v28h-6zM916 350h22v6h-22zM1070 350h22v6h-22zM1000 226h5v40h-5z"/><path class="flag o" style="transform-origin:1005px 237px" fill="#ff5f8f" d="M1005 226l38 11-38 11z"/><path fill="#a8325f" opacity=".35" d="M900 500h200l60 18H880z"/></g>
+<g class="gust o" style="transform-origin:600px 508px"><g class="sway o" style="transform-origin:600px 508px;animation-delay:-0s"><path fill="none" stroke="#5e1f4c" stroke-linecap="round" stroke-width="13" d="M600 508q-16-130 22-236"/><path class="leaf o" style="transform-origin:622px 274px;animation-delay:-0.0s" fill="#5e1f4c" d="M622 274q-60-46-112-6 60-16 112 6z"/><path class="leaf o" style="transform-origin:622px 274px;animation-delay:-0.8s" fill="#5e1f4c" d="M622 274q-46-72-98-52 58 10 98 52z"/><path class="leaf o" style="transform-origin:622px 274px;animation-delay:-1.6s" fill="#5e1f4c" d="M622 274q0-80 58-88-42 34-58 88z"/><path class="leaf o" style="transform-origin:622px 274px;animation-delay:-2.4s" fill="#5e1f4c" d="M622 274q56-58 108-22-58-4-108 22z"/><path class="leaf o" style="transform-origin:622px 274px;animation-delay:-3.2s" fill="#5e1f4c" d="M622 274q66-22 98 32-46-32-98-32z"/><path class="leaf o" style="transform-origin:622px 274px;animation-delay:-4.0s" fill="#5e1f4c" d="M622 274q-58 0-78 54 32-40 78-54z"/></g></g><g class="gust o" style="transform-origin:1166px 520px"><g class="sway o" style="transform-origin:1166px 520px;animation-delay:-3s"><path fill="none" stroke="#5e1f4c" stroke-linecap="round" stroke-width="11" d="M1166 520q-6-150-30-300"/><path class="leaf o" style="transform-origin:1136px 222px;animation-delay:-0.0s" fill="#5e1f4c" d="M1136 222q-60-46-112-6 60-16 112 6z"/><path class="leaf o" style="transform-origin:1136px 222px;animation-delay:-0.8s" fill="#5e1f4c" d="M1136 222q-46-72-98-52 58 10 98 52z"/><path class="leaf o" style="transform-origin:1136px 222px;animation-delay:-1.6s" fill="#5e1f4c" d="M1136 222q0-80 58-88-42 34-58 88z"/><path class="leaf o" style="transform-origin:1136px 222px;animation-delay:-2.4s" fill="#5e1f4c" d="M1136 222q56-58 108-22-58-4-108 22z"/><path class="leaf o" style="transform-origin:1136px 222px;animation-delay:-3.2s" fill="#5e1f4c" d="M1136 222q66-22 98 32-46-32-98-32z"/><path class="leaf o" style="transform-origin:1136px 222px;animation-delay:-4.0s" fill="#5e1f4c" d="M1136 222q-58 0-78 54 32-40 78-54z"/></g></g></g>
+<path id="dim" fill="#2b1038" fill-opacity=".68" fill-rule="evenodd" d="M0 0h1200v560H0zM656 178v344h456V178z"/><path id="edge" fill="none" stroke="#fff" stroke-width="2"/><path id="crop" fill="none" stroke="#fff" stroke-width="9"/><g id="size"><path fill="#19b5b0" d="M0 0h126v28H0z"/><text x="63" y="20" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="16" fill="#1c0a26">456 × 344</text></g></svg>
+<div class="hero"><div><h1 id="logo">MoSnip</h1><p>A tiny Windows snipping tool that’s there the moment you press the key. This page works like one: <b class="mouse">drag anywhere on the beach.</b><b class="touch">tap the button, then drag on the beach.</b></p><button class="btn sunny" id="arm" type="button">Take a snip</button></div></div></header>
+
+<main>
+<section class="band" id="keys"><div class="in two"><div><h2>Press, drag, paste</h2><p>Pick one and watch what it grabs. You can also press <span class="dfn" tabindex="0" data-tip="Just on this page. In the app you hold them with Print Screen or F8. If MoSnip is already running on your computer, it catches those first and takes a real snip.">Shift, Ctrl or Alt by themselves</span> on your keyboard.</p>
+<div class="keys">
+<button class="key" data-k="drag" type="button"><span><kbd>Print Screen</kbd> or <kbd>F8</kbd></span><span>Drag a box around anything, across any of your screens</span></button>
+<button class="key" data-k="same" type="button"><span><kbd>Ctrl</kbd> + either key</span><span>The same area again, no dragging</span></button>
+<button class="key" data-k="full" type="button"><span><kbd>Shift</kbd> + either key</span><span>The whole screen your mouse is on</span></button>
+<button class="key" data-k="win" type="button"><span><kbd>Alt</kbd> + either key</span><span>Just the window you’re working in</span></button>
+<button class="key" data-k="esc" type="button"><span><kbd>Esc</kbd></span><span>Changed your mind</span></button></div>
+<p>Every snip goes to your clipboard and is saved as a file. If Ctrl or Alt with Print Screen wakes another app, use F8.</p></div>
+<div>
+<svg class="desk" id="desk" viewBox="0 0 640 400" role="img" aria-label="Two computer screens. A box shows what each shortcut would capture.">
+<g class="scr" data-s="0"><path fill="#19b5b0" d="M20 40h360v240H20z"/><path fill="#ffd166" d="M20 280v-60q180-60 360 0v60z"/><path fill="#fff" d="M50 70h190v130H50z"/><path fill="#7a2a57" d="M50 70h190v18H50z"/><path fill="#cfe9e7" d="M64 102h150v10H64zM64 122h120v10H64zM64 142h140v10H64zM64 162h90v10H64z"/><g id="dwin"><path fill="#fff" d="M170 120h180v130H170z"/><path fill="#ff5f8f" d="M170 120h180v18H170z"/><path fill="#2b1038" d="M186 226v-34h22v34zM218 226v-58h22v58zM250 226v-46h22v46zM282 226v-72h22v72z"/></g></g>
+<g class="scr" data-s="1"><path fill="#ff8a5b" d="M410 90h210v190H410z"/><circle cx="515" cy="190" r="46" fill="#ffd166"/><path fill="#0c7d7a" d="M410 210h210v70H410z"/></g>
+<path fill="#1c0a26" d="M170 296h60v26h-60zM130 322h140v10H130zM490 296h50v26h-50zM460 322h110v10H460z"/>
+<path id="ddim" fill="#1c0a26" fill-opacity=".62" fill-rule="evenodd" d="" pointer-events="none"/><g id="dbox" fill="none" stroke="#fff" pointer-events="none"></g>
+<path id="dcur" fill="#fff" stroke="#1c0a26" stroke-width="2" d="M0 0v22l6-5 4 9 5-2-4-9h8z" style="transform:translate(300px,190px)" pointer-events="none"/>
+<text x="320" y="372" text-anchor="middle" fill="#fff" font-family="Figtree,sans-serif" font-size="16">Click a screen to move the mouse there</text></svg>
+<p class="cap" id="dcap" aria-live="polite">Try the first one, then Ctrl to repeat the exact same area.</p></div></div>
+
+<div class="in" style="margin-top:clamp(36px,5vw,64px)"><h2>The little sunset</h2><p>It floats on your screen like the one in the corner of this page. That one works: click it to snip, right-click it for the menu (on a phone, press and hold). These are its four moods, and clicking one shows it down there.</p>
+<div class="states" id="states"></div><p class="row" style="margin:22px 0 0"><button class="btn" id="openmenu" type="button">Open its menu</button></p></div></section>
+
+<section class="band sea" id="auto"><div class="in"><div class="two"><div><h2>Auto-capture for webinars</h2><p>You drag over <b>just the slide</b>, then get on with listening. Each new slide saves the whole window, chat and all. Start this pretend webinar and see what it keeps.</p>
+<p>How fussy should it be?</p><div class="seg" id="sens" role="group" aria-label="Sensitivity"><button type="button" data-tip="Catches whole new slides and ignores bullets being added.">Low</button><button type="button" aria-pressed="true" data-tip="The usual choice. New slides, plus bigger changes to the same one.">Medium</button><button type="button" data-tip="Notices a single new bullet, so it takes more shots. That’s what Tidy is for.">High</button></div>
+<p class="row" style="margin:20px 0"><button class="btn sunny" id="play" type="button">Start auto-capture</button></p>
+<p>It looks once a second and waits for the slide to hold still. <span class="dfn" tabindex="0" data-tip="A patch that never stops moving isn’t a new slide, so it’s left out of the comparison.">Webcam tiles are ignored</span>, and whatever sits <span class="dfn" tabindex="0" data-tip="It asks Windows for that window’s own picture instead of photographing the screen. Your email popping up in front never ends up in a shot.">on top of the window</span> never gets into a shot.</p>
+<p><b>Two habits help:</b> give the webinar its own browser window, and keep a corner of it showing. A browser stops drawing a page that’s <span class="dfn" tabindex="0" data-tip="To save power, browsers stop painting pages nobody can see. A visible corner keeps it awake.">completely covered</span>.</p></div>
+<div><div class="win" id="win"><div class="bar"><i style="background:var(--pink)"></i><i style="background:var(--sun)"></i><i style="background:var(--teal)"></i><span>Pretend webinar</span><b id="clock">00:00:00</b></div><div class="room"><div class="stage"><div id="live"></div><div class="cam"><svg viewBox="0 0 60 45" aria-hidden="true"><circle cx="30" cy="17" r="9" fill="#7a2a57"/><path fill="#7a2a57" d="M10 46q20-34 40 0z"/></svg></div></div><div class="chat" id="chat" aria-hidden="true"></div></div></div>
+<p id="astat" class="cap" aria-live="polite" style="margin-top:24px">Ready when you are.</p>
+<h3 style="margin-top:18px">Saved shots</h3><div class="shots" id="shots"></div>
+<p class="row" style="margin:16px 0 0"><button class="btn sunny" id="tidy" type="button" disabled>Tidy this session</button><span>Caught one slide several times as its bullets appeared? Tidy keeps the fullest and moves the rest.</span></p>
+<div class="aside" id="aside" hidden><b>Set aside</b> <span class="dfn" tabindex="0" data-tip="Nothing is ever deleted. It’s a folder inside the session, so you can drag anything back out.">nothing was deleted</span><div class="shots" id="aside-shots"></div></div></div></div>
+<div class="facts"><button class="fact" type="button" data-tip="So a flickering animation can’t fill your folder with near-copies."><b>5 seconds</b><span>shortest gap between two shots</span></button><button class="fact" type="button" data-tip="A safety stop, in case you walk away and leave it running."><b>300 shots</b><span>then it stops itself</span></button><button class="fact" type="button" data-tip="If nothing changes for that long, the webinar is probably over."><b>30 minutes</b><span>of nothing new also stops it</span></button><button class="fact" type="button" data-tip="Ordinary snips do go to your clipboard. Auto-capture’s don’t, so it can’t wipe out something you just copied."><b>Clipboard</b><span>never touched, so your copy and paste is safe</span></button></div></div></section>
+
+<section class="band" id="mark"><div class="in"><h2>Mark it up</h2><p>In the app, click the orange pencil after a snip. Here, your latest snip from the beach is already on the board. <span class="dfn" tabindex="0" data-tip="There’s no save button to remember. Every mark updates the file and the clipboard, so you can paste at any point.">It saves and copies as you draw</span>, and Esc removes every mark.</p>
+<div class="tools" id="tools"></div><div class="board" id="board"><canvas id="pad" width="912" height="688" aria-label="Your snip. Drag to draw on it."></canvas></div>
+<p class="row" style="margin-top:16px"><button class="btn" id="save" type="button">Save as…</button><button class="btn line" id="copy" type="button">Copy the picture</button><button class="btn line" id="again" type="button">Take another snip</button></p></div></section>
+
+<section class="band" id="find" style="padding-top:0"><div class="in"><h2>Find it later</h2><p>Dated folders by default, or one named folder for a session. Hover over a name to see what each part means. <span id="yours">Snips you take on this page show up here too.</span></p>
+<div class="files"><div class="tree" id="tree"></div><div class="view" id="view" aria-live="polite"></div></div></div></section>
+
+<section class="band pink" id="why"><div class="in two"><div><h2>Why it exists</h2><p>I take screenshots all day: slides in webinars, bugs in things I’m building. The built-in tool kept opening late, or not at all, and it was worst in webinars.</p><p>So I made the one I wanted, working with Claude Code. The rule was speed first, then a light footprint, then looks. There’s no account, and it doesn’t send your snips anywhere. It’s named after me, and it wears a Miami sunset because that’s home.</p></div>
+<div><svg class="float" viewBox="0 0 560 300" role="img" aria-label="Two beach balls sized by memory use. The Windows Snipping Tool’s is large and rides low in the water. MoSnip’s is small and floats."><clipPath id="fc"><path d="M0-80h560v380H0z"/></clipPath><g clip-path="url(#fc)"><g class="ball b1" tabindex="0" role="button" aria-label="Push the Snipping Tool ball" data-tip="Windows Snipping Tool: 208 MB. Push it. It barely moves."><g><circle cx="185" cy="150" r="104" fill="#2b1038"/><path fill="#7a2a57" d="M185 46q-62 104 0 208 -30-104 0-208zM185 46q62 104 0 208 90-104 0-208z"/><circle cx="185" cy="50" r="11" fill="#fff"/></g></g><g class="ball b2" tabindex="0" role="button" aria-label="Push the MoSnip ball" data-tip="MoSnip: 37 MB, waiting for you. Push it under and see."><g><circle cx="430" cy="128" r="44" fill="#fff"/><path fill="#ffd166" d="M430 84q-28 44 0 88-52-44 0-88z"/><path fill="#19b5b0" d="M430 84q28 44 0 88 52-44 0-88z"/><circle cx="430" cy="87" r="6" fill="#ff8a5b"/></g></g>
+<path class="tide" fill="#19b5b0" fill-opacity=".86" d="M-30 160q35-16 70 0t70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0v160H-30z"/><path class="tide" style="animation-delay:-3s" fill="#0c7d7a" fill-opacity=".8" d="M-30 208q35-14 70 0t70 0 70 0 70 0 70 0 70 0 70 0 70 0 70 0v110H-30z"/></g></svg>
+<div class="nums"><div><b>208 MB</b>Windows Snipping Tool, in memory</div><div><b>37 MB</b>MoSnip, waiting for you</div></div><p style="font-size:15px;margin:10px 0 0">Push the beach balls. They’re sized to match.</p></div></div></section>
+</main>
+<footer class="band" style="padding-block:30px"><div class="in"><p><b>MoSnip, by Mo Deis.</b> Miami, 2026. Written in C# for Windows 10 and 11. The whole program is a single 62 KB file.</p><p>The webinar, folders and menu on this page are stand-ins with made-up contents. The snips are real: they’re made in your browser and never leave it. Memory is one reading of each tool on my laptop, December 2026.</p><p><a href="https://mohales-deis.vercel.app/playthings/mosnip/MoSnip-manual.pdf">Print version (PDF)</a></p></div></footer>
+<button id="sun" type="button" aria-label="MoSnip button. Click to snip, right-click for the menu" aria-haspopup="menu"></button><div id="say" role="status"></div><div id="menu" hidden></div><div id="tip" role="tooltip"></div><div id="flash"></div>
+<script>{
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const wait = (ms) => new Promise((r) => setTimeout(r, calm.matches ? 0 : ms));
+const two = (n) => String(n).padStart(2, "0");
+document.documentElement.classList.add("js");
+
+/* ---------- Tooltips: hover, keyboard focus or tap ---------- */
+const tip = $("#tip");
+function showTip(el) {
+  tip.textContent = el.dataset.tip;
+  const b = el.getBoundingClientRect(), t = tip.getBoundingClientRect(), above = b.top - t.height - 12;
+  tip.style.left = Math.max(12, Math.min(innerWidth - t.width - 12, b.left + b.width / 2 - t.width / 2)) + "px";
+  tip.style.top = (above > 8 ? above : Math.min(innerHeight - t.height - 8, b.bottom + 12)) + "px";
+  tip.classList.add("on");
+}
+const hideTip = () => tip.classList.remove("on");
+const tipped = (e) => e.target.closest?.("[data-tip]");
+addEventListener("pointerover", (e) => { const t = tipped(e); t ? showTip(t) : hideTip(); });
+addEventListener("focusin", (e) => { const t = tipped(e); if (t && e.target.matches(":focus-visible")) showTip(t); });
+addEventListener("focusout", hideTip);
+addEventListener("scroll", hideTip, { passive: true });
+
+/* ---------- The floating sunset ---------- */
+const SUN = '<path fill="#ff5f8f" d="M0 0h64v24H0z"/><path fill="#ff8a5b" d="M0 24h64v14H0z"/><path fill="#ffd166" d="M20 38a12 12 0 0 1 24 0z"/><path fill="#19b5b0" d="M0 38h64v26H0z"/><path fill="none" stroke="#fff" stroke-width="5" d="M12 24V12h12M52 40v12H40"/>';
+const MOODS = {
+  snip: [SUN, "Click to snip", "Drag it anywhere. It fades until you need it."],
+  tick: ['<path fill="#109648" d="M0 0h64v64H0z"/><path fill="none" stroke="#fff" stroke-width="8" d="M16 34l12 12 22-26"/>', "Got it", "A green tick after every snip."],
+  pencil: ['<path fill="#d66c00" d="M0 0h64v64H0z"/><path stroke="#fff" stroke-width="10" d="M26 38l20-20"/><path fill="#fff" d="M14 50l4-14 10 10z"/>', "Mark it up", "The pencil waits nine seconds. Click it to draw."],
+  rec: [SUN + '<circle cx="48" cy="16" r="16" fill="#fff"/><circle cx="48" cy="16" r="12" fill="#e01020"/>', "Auto-capture is on", "A red dot, so you never forget."],
+};
+const sun = $("#sun"), say = $("#say");
+const icon = (m) => `<svg viewBox="0 0 64 64" aria-hidden="true">${MOODS[m][0]}</svg>`;
+let mood = "snip", moodTimer, sayTimer, recording = false;
+function setMood(m, ms) {
+  clearTimeout(moodTimer);
+  mood = m;
+  sun.innerHTML = icon(m);
+  sun.classList.toggle("busy", m !== "snip");
+  sun.classList.remove("pop"); void sun.offsetWidth; sun.classList.add("pop");
+  if (ms) moodTimer = setTimeout(() => setMood(recording ? "rec" : "snip"), ms);
+}
+function tell(text, ms = 4200) {
+  say.textContent = text;
+  say.classList.add("on");
+  clearTimeout(sayTimer);
+  sayTimer = setTimeout(() => say.classList.remove("on"), ms);
+}
+sun.innerHTML = icon("snip");
+$("#states").innerHTML = Object.entries(MOODS).map(([k, m]) => `<button class="state" type="button" data-m="${k}">${icon(k)}<b>${m[1]}</b><span>${m[2]}</span></button>`).join("");
+$("#states").onclick = (e) => {
+  const m = e.target.closest(".state")?.dataset.m;
+  if (m) { setMood(m, 4000); tell(MOODS[m][1] + ". " + MOODS[m][2]); }
+};
+
+/* ---------- Snipping the beach ---------- */
+const head = $("header"), beach = $("#beach"), VW = 1200, VH = 560, START = { x: 656, y: 178, w: 456, h: 344 };
+const snips = [];
+let box = { ...START }, armed = false, drag = null, busy = false, delay = 0, intro = false;
+function drawBox(b) {
+  const { x, y, w, h } = b, k = Math.min(44, w / 2, h / 2);
+  $("#dim").setAttribute("d", `M-600-400h2400v1400H-600zM${x} ${y}v${h}h${w}v${-h}z`);
+  $("#edge").setAttribute("d", `M${x} ${y}h${w}v${h}h${-w}z`);
+  $("#crop").setAttribute("d", `M${x + k} ${y}h${-k}v${k}M${x + w - k} ${y}h${k}v${k}M${x + k} ${y + h}h${-k}v${-k}M${x + w - k} ${y + h}h${k}v${-k}`);
+  $("#size").setAttribute("transform", `translate(${Math.min(x, VW - 130)} ${y > 60 ? y - 38 : y + 10})`);
+  $("#size text").textContent = `${Math.round(w)} × ${Math.round(h)}`;
+}
+function toScene(e) {
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(beach.getScreenCTM().inverse());
+  return { x: Math.max(0, Math.min(VW, p.x)), y: Math.max(0, Math.min(VH, p.y)) };
+}
+const between = (a, b) => ({ x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(a.x - b.x), h: Math.abs(a.y - b.y) });
+const go = (id, block = "start") => $(id).scrollIntoView({ block });
+function arm(on = true) {
+  armed = on;
+  head.classList.toggle("armed", on);
+  if (on) { closeMenu(); go("#top"); tell("Drag a box anywhere on the beach. Esc cancels."); }
+}
+async function takeAfterDelay(run) {
+  for (let s = delay; s > 0; s--) { tell(`Snipping in ${s}…`, 1100); await new Promise((r) => setTimeout(r, 1000)); }
+  run();
+}
+beach.addEventListener("pointerdown", (e) => {
+  if (e.button || busy || (e.pointerType === "touch" && !armed)) return;
+  e.preventDefault();
+  intro = false;
+  drag = { from: toScene(e), last: { ...box } };
+  beach.setPointerCapture(e.pointerId);
+});
+beach.addEventListener("pointermove", (e) => { if (drag) { box = between(drag.from, toScene(e)); drawBox(box); } });
+beach.addEventListener("pointerup", () => {
+  if (!drag) return;
+  const old = drag.last;
+  drag = null;
+  if (box.w < 14 || box.h < 14) {
+    box = old;
+    drawBox(box);
+    return tell("That was a click. Hold the button down and drag a box.");
+  }
+  arm(false);
+  snip(box);
+});
+function cancelDrag() {
+  if (drag) { box = drag.last; drag = null; drawBox(box); }
+  if (armed) arm(false);
+}
+beach.addEventListener("pointercancel", cancelDrag);
+
+/* The scene becomes a picture and the box is cut out of it: a real snip, made in the browser. */
+function photograph(b) {
+  const scene = $("#beach defs").outerHTML + new XMLSerializer().serializeToString($("#scene"));
+  const src = `<svg xmlns="http://www.w3.org/2000/svg" width="${VW * 2}" height="${VH * 2}" viewBox="0 0 ${VW} ${VH}">${scene}</svg>`;
+  return new Promise((done, fail) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = Math.round(b.w * 2);
+      c.height = Math.round(b.h * 2);
+      c.getContext("2d").drawImage(img, -b.x * 2, -b.y * 2, VW * 2, VH * 2);
+      done(c);
+    };
+    img.onerror = fail;
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(src);
+  });
+}
+async function snip(b, sample) {
+  if (busy) return;
+  busy = true;
+  try {
+    const base = await photograph(b), t = new Date();
+    const s = { base, marks: [], name: sample || `${two(t.getHours())}-${two(t.getMinutes())}-${two(t.getSeconds())} MoSnip manual.png` };
+    snips.push(s);
+    chosen = "s" + (snips.length - 1);
+    board(s);
+    drawTree();
+    if (sample) return;
+    if (!calm.matches) {
+      const f = $("#flash");
+      f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+      await fly(s.base, b);
+    }
+    setMood("tick");
+    tell(`Got it: ${s.name}`);
+    moodTimer = setTimeout(() => { setMood("pencil", 9000); tell("Click the pencil to mark it up.", 5000); }, 1300);
+  } finally { busy = false; }
+}
+function fly(canvas, b) {
+  const m = beach.getScreenCTM(), a = new DOMPoint(b.x, b.y).matrixTransform(m), to = sun.getBoundingClientRect(), pic = document.createElement("canvas");
+  pic.width = canvas.width;
+  pic.height = canvas.height;
+  pic.getContext("2d").drawImage(canvas, 0, 0);
+  pic.className = "fly";
+  Object.assign(pic.style, { left: a.x + "px", top: a.y + "px", width: b.w * m.a + "px", height: b.h * m.a + "px", transformOrigin: "0 0" });
+  document.body.append(pic);
+  const k = 46 / Math.max(b.w * m.a, b.h * m.a);
+  const trip = pic.animate([{ transform: "none" }, { transform: "translate(8px,-14px)", offset: 0.3 }, { transform: `translate(${to.left - a.x + 8}px,${to.top - a.y + 8}px) scale(${k})`, opacity: 0.6 }], { duration: 700, easing: "cubic-bezier(.5,0,.3,1)" });
+  return Promise.race([trip.finished.catch(() => {}), new Promise((r) => setTimeout(r, 1200))]).then(() => pic.remove());
+}
+$("#arm").onclick = $("#again").onclick = () => arm();
+
+/* The entrance: the box is dragged out over the name, then moves to the sunset and stays. */
+function opening() {
+  drawBox(START);
+  if (calm.matches || scrollY > 200) return;
+  const logo = $("#logo"), inv = beach.getScreenCTM().inverse(), r = logo.getBoundingClientRect();
+  const p = new DOMPoint(r.left - 14, r.top - 8).matrixTransform(inv), q = new DOMPoint(r.right + 14, r.bottom + 8).matrixTransform(inv);
+  const overlaid = r.top < beach.getBoundingClientRect().bottom - 20;
+  const word = overlaid ? { x: p.x, y: p.y, w: q.x - p.x, h: q.y - p.y } : { x: 620, y: 80, w: 200, h: 120 };
+  const ease = (t) => 1 - (1 - t) ** 3, t0 = performance.now();
+  intro = true;
+  const step = (now) => {
+    if (!intro) { logo.style.clipPath = ""; return; }
+    const t = (now - t0) / 1000, out = ease(Math.max(0, Math.min(1, t / 0.9))), over = ease(Math.max(0, Math.min(1, (t - 1.15) / 0.95)));
+    if (!over) {
+      box = { ...word, w: Math.max(1, word.w * out), h: Math.max(1, word.h * out) };
+      logo.style.clipPath = `inset(-10% ${100 - out * 105}% ${100 - out * 110}% -5%)`;
+    } else {
+      logo.style.clipPath = "";
+      box = Object.fromEntries(["x", "y", "w", "h"].map((k) => [k, word[k] + (START[k] - word[k]) * over]));
+    }
+    drawBox(box);
+    if (over < 1) return requestAnimationFrame(step);
+    intro = false;
+    box = { ...START };
+    drawBox(box);
+  };
+  requestAnimationFrame(step);
+}
+
+/* ---------- The menu ---------- */
+const menu = $("#menu");
+let sensitivity = 1, floats = true, startup = true, extra = "F8";
+const MENU = [
+  ["Snip region", "PrtScn", () => takeAfterDelay(() => arm()), "Drag a box around anything."],
+  ["Snip full screen", "Shift+PrtScn", () => takeAfterDelay(() => { go("#top"); box = { x: 0, y: 0, w: VW, h: VH }; drawBox(box); snip(box); }), "The whole screen your mouse is on. Here, the whole beach."],
+  ["Repeat last area", "Ctrl+PrtScn", () => takeAfterDelay(() => { go("#top"); snip(box); }), "The exact same box again, with no dragging."],
+  ["Annotate last snip", "", () => go("#mark"), "Opens the drawing tools on your latest snip."],
+  0,
+  [() => (recording ? "Stop auto-capture" : "Start auto-capture…"), "", () => { go("#auto"); recording ? stopShow() : startShow(); }, "Watches a slide and saves each new one."],
+  ["Tidy a session", "", () => { go("#shots", "center"); $("#tidy").disabled ? tell("Run the pretend webinar first, then tidy it.") : tidy(); }, "Keeps the fullest shot of each slide and sets the rest aside."],
+  ["Open snips folder", "", () => go("#find"), "Everything is saved by date."],
+  0,
+  ["Delay (button and menu snips)", "▸", "delay", "Time to open a menu or a tooltip before the snip."],
+  ["Auto-capture sensitivity", "▸", "sens", "How big a change counts as a new slide."],
+  ["Extra shortcut (snip region)", "▸", "extra", "A second key, for keyboards with an awkward Print Screen."],
+  ["Show floating button", "", () => { floats = !floats; tell(floats ? "The button stays." : "In the app it would disappear now. The icon by the clock brings it back.", 5000); }, "Hides the sunset. The keys still work.", () => floats],
+  ["Start with Windows", "", () => { startup = !startup; tell(startup ? "It will be ready when you sign in." : "You’d open it yourself from the Start menu."); }, "Ready as soon as you sign in.", () => startup],
+];
+const SUBS = {
+  delay: [["None", 0], ["2 seconds", 2], ["3 seconds", 3], ["5 seconds", 5]].map(([n, v]) => [n, () => { delay = v; tell(v ? `The button and this menu now wait ${v} seconds.` : "No delay."); }, () => delay === v]),
+  sens: ["Low", "Medium", "High"].map((n, i) => [n, () => { setSens(i); tell(`Sensitivity is ${n}.`); }, () => sensitivity === i]),
+  extra: ["F8", "None"].map((n) => [n, () => { extra = n; tell(n === "F8" ? "F8 snips too." : "Just Print Screen, then."); }, () => extra === n]),
+};
+function menuLine(name, key, on, act) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.innerHTML = `<span>${on ? "✓" : ""}</span><span>${name}</span><small>${key}</small>`;
+  b.onclick = act;
+  return b;
+}
+function openMenu() {
+  const why = document.createElement("div");
+  why.className = "why";
+  why.textContent = "Point at anything to see what it does.";
+  const rows = MENU.flatMap((m) => {
+    if (!m) return [document.createElement("hr")];
+    const [name, key, act, about, on] = m, b = menuLine(typeof name === "function" ? name() : name, key, on?.(), () => { closeMenu(); act(); });
+    b.onpointerenter = b.onfocus = () => { why.textContent = about; };
+    if (typeof act === "function") return [b];
+    const sub = document.createElement("div");
+    sub.className = "sub";
+    sub.hidden = true;
+    sub.append(...SUBS[act].map(([n, run, is]) => menuLine(n, "", is(), () => { closeMenu(); run(); })));
+    b.setAttribute("aria-expanded", "false");
+    b.onclick = () => { sub.hidden = !sub.hidden; b.setAttribute("aria-expanded", String(!sub.hidden)); };
+    return [b, sub];
+  });
+  menu.replaceChildren(why, ...rows);
+  menu.hidden = false;
+  say.classList.remove("on");
+  $("button", menu).focus({ preventScroll: true });
+}
+function closeMenu() {
+  if (menu.hidden) return;
+  const inside = menu.contains(document.activeElement);
+  menu.hidden = true;
+  if (inside) sun.focus({ preventScroll: true });
+}
+let held = 0, holdTimer;
+sun.addEventListener("contextmenu", (e) => { e.preventDefault(); if (Date.now() - held > 700) menu.hidden ? openMenu() : closeMenu(); });
+sun.addEventListener("pointerdown", (e) => { if (e.pointerType === "touch") holdTimer = setTimeout(() => { held = Date.now(); openMenu(); }, 500); });
+["pointerup", "pointercancel", "pointerleave"].forEach((n) => sun.addEventListener(n, () => clearTimeout(holdTimer)));
+sun.onclick = () => {
+  if (Date.now() - held < 900) return;
+  if (mood !== "pencil") return takeAfterDelay(() => arm());
+  setMood(recording ? "rec" : "snip");
+  go("#mark");
+};
+$("#openmenu").onclick = openMenu;
+addEventListener("pointerdown", (e) => { if (!menu.hidden && !menu.contains(e.target) && !sun.contains(e.target)) closeMenu(); });
+
+/* ---------- The keys, on a pretend desktop ---------- */
+const SCREENS = [{ x: 20, y: 40, w: 360, h: 240 }, { x: 410, y: 90, w: 210, h: 190 }], WINDOW = { x: 170, y: 120, w: 180, h: 130 };
+const CAPS = {
+  drag: () => "Drag, let go, done. It’s on your clipboard and saved.",
+  same: () => "Same box, no dragging. Good for a slide that keeps changing.",
+  full: () => (screenAt ? "The small screen, because the mouse is on it." : "The big screen, because the mouse is on it."),
+  win: () => "Just that window, cut out from whatever is around it.",
+  esc: () => "Never mind. Nothing was saved.",
+};
+let screenAt = 0, lastDesk = { x: 60, y: 96, w: 176, h: 118 }, run = 0;
+function deskBox(b, shut) {
+  $("#ddim").setAttribute("d", b ? `M0 0h640v400H0zM${b.x} ${b.y}v${b.h}h${b.w}v${-b.h}z` : "M0 0");
+  if (!b) { $("#dbox").innerHTML = ""; return; }
+  const k = Math.min(16, b.w / 2, b.h / 2), edge = `M${b.x} ${b.y}h${b.w}v${b.h}h${-b.w}z`;
+  $("#dbox").innerHTML = `<path stroke-width="1.5" d="${edge}"/><path stroke-width="5" d="M${b.x + k} ${b.y}h${-k}v${k}M${b.x + b.w - k} ${b.y}h${k}v${k}M${b.x + k} ${b.y + b.h}h${-k}v${-k}M${b.x + b.w - k} ${b.y + b.h}h${k}v${-k}"/>${shut && !calm.matches ? `<path class="shutter" d="${edge}"/>` : ""}`;
+}
+const mouse = (x, y) => { $("#dcur").style.transform = `translate(${x}px,${y}px)`; };
+async function press(kind) {
+  const me = ++run, live = () => me === run, b = $(`[data-k=${kind}]`), cur = $("#dcur");
+  $$(".key").forEach((k) => { k.setAttribute("aria-pressed", String(k === b)); k.classList.remove("next"); });
+  b.classList.add("hit");
+  setTimeout(() => b.classList.remove("hit"), 160);
+  if (kind === "drag" || kind === "esc") {
+    const to = kind === "drag" ? { x: 60, y: 96, w: 176, h: 118 } : { x: 90, y: 70, w: 190, h: 150 };
+    screenAt = 0;
+    cur.style.transitionDuration = "";
+    deskBox(null);
+    mouse(to.x, to.y);
+    await wait(520);
+    cur.style.transitionDuration = "0s";
+    for (let i = 1; i <= 24 && live(); i++) {
+      const f = 1 - (1 - i / 24) ** 2;
+      deskBox({ ...to, w: Math.max(2, to.w * f), h: Math.max(2, to.h * f) });
+      mouse(to.x + to.w * f, to.y + to.h * f);
+      await wait(22);
+    }
+    if (!live()) return;
+    cur.style.transitionDuration = "";
+    if (kind === "drag") { lastDesk = to; deskBox(to, true); }
+    else { await wait(350); if (live()) deskBox(null); }
+  } else if (kind === "same") deskBox(lastDesk, true);
+  else if (kind === "full") deskBox(SCREENS[screenAt], true);
+  else { screenAt = 0; mouse(300, 190); deskBox(WINDOW, true); }
+  if (live()) $("#dcap").textContent = CAPS[kind]();
+}
+$$(".key").forEach((k) => { k.onclick = () => press(k.dataset.k); });
+$$(".scr").forEach((s) => {
+  s.onclick = () => {
+    run++;
+    screenAt = +s.dataset.s;
+    const r = SCREENS[screenAt];
+    $("#dcur").style.transitionDuration = "";
+    mouse(r.x + r.w * 0.7, r.y + r.h * 0.6);
+    deskBox(null);
+    $$(".key").forEach((k) => { k.setAttribute("aria-pressed", "false"); k.classList.toggle("next", k.dataset.k === "full"); });
+    $("#dcap").textContent = "The mouse is on this screen now. Press Shift on your keyboard, or click the Shift row, to grab all of it.";
+  };
+});
+
+/* In the demo Shift, Ctrl and Alt work alone, since the real MoSnip may take F8 before the page sees it. */
+const ALONE = { Shift: "full", Control: "same", Alt: "win" };
+let alone = null;
+addEventListener("keydown", (e) => {
+  alone = ALONE[e.key] && (alone === e.key || !(e.shiftKey + e.ctrlKey + e.altKey > 1)) ? e.key : null;
+  if (alone === "Alt" && seen($("#desk"))) e.preventDefault();
+});
+addEventListener("keyup", (e) => {
+  if (e.key === alone && seen($("#desk"))) press(ALONE[alone]);
+  alone = null;
+});
+addEventListener("pointerdown", () => { alone = null; });
+
+const seen = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight * 0.75 && r.bottom > innerHeight * 0.25; };
+function escape() {
+  if (!menu.hidden) closeMenu();
+  else if (armed || drag) cancelDrag();
+  else if (seen($("#board"))) clearMarks();
+  else if (seen($("#desk"))) press("esc");
+}
+function moveInMenu(by) {
+  const all = $$("button", menu).filter((b) => b.offsetParent);
+  all[(all.indexOf(document.activeElement) + by + all.length) % all.length].focus();
+}
+addEventListener("keydown", (e) => {
+  if (e.target.matches?.("input")) return;
+  if (e.key === "Escape") escape();
+  else if (e.key === "F8" && extra === "F8") {
+    e.preventDefault();
+    const kind = e.ctrlKey ? "same" : e.shiftKey ? "full" : e.altKey ? "win" : "drag";
+    if (seen($("#desk"))) press(kind); else if (kind === "drag") arm();
+  } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && seen($("#board"))) { e.preventDefault(); undo(); }
+  else if (!menu.hidden && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); moveInMenu(e.key === "ArrowDown" ? 1 : -1); }
+});
+
+/* ---------- The pretend webinar ---------- */
+const SLIDES = [["Meetings that end on time", "t"], ["Three habits", "", ["Say the goal first", "Give each topic a clock", "Write it down live"]], ["Where the hour goes", "c"], ["Try it this week", "", ["Pick one meeting", "Cut it by ten minutes"]]];
+/* Each step: which slide, how many bullets show, how much of the slide changed, and the seconds on the clock. */
+const STEPS = [[0, 0, 0.6, 1], [1, 1, 0.4, 258], [1, 2, 0.05, 341], [1, 3, 0.05, 422], [2, 0, 0.5, 655], [3, 1, 0.4, 903], [3, 2, 0.05, 984]];
+const SHARES = [0.2, 0.08, 0.03]; // Low, Medium, High: the change that counts as new, as in the app
+const CHAT = ["Hello from Lisbon", "Is this recorded?", "Yes, link after", "Love this one", "Can you go back a slide?", "Stealing that", "Same here", "What about 1:1s?", "Great question", "Clock is a good idea", "Thank you!", "Which app is that timer?"];
+let shots = [], showId = 0;
+function slide([n, bullets]) {
+  const [title, look, items] = SLIDES[n];
+  const list = items ? `<ul>${items.slice(0, bullets).map((t, i) => `<li${i === bullets - 1 ? ' class="new"' : ""}>${t}</li>`).join("")}</ul>` : "";
+  const chart = look === "c" ? `<div class="g">${[45, 70, 38, 96].map((h) => `<i style="height:${h}%"></i>`).join("")}</div>` : "";
+  return `<div class="slide ${look}"><div><h4>${title}</h4>${list}${chart}</div></div>`;
+}
+const stamp = (s) => `+${two(Math.floor(s / 3600))}h${two(Math.floor(s / 60) % 60)}m${two(s % 60)}s`;
+const card = (s) => `<div class="shot${s.fresh ? " fresh" : ""}">${slide(s.step)}${s.name}</div>`;
+function drawShots() {
+  const out = shots.filter((s) => s.aside);
+  $("#shots").innerHTML = shots.filter((s) => !s.aside).map(card).join("") || '<p class="empty">None yet. They’ll land here, named by how long the webinar had been running.</p>';
+  $("#aside").hidden = !out.length;
+  $("#aside-shots").innerHTML = out.map(card).join("");
+  shots.forEach((s) => { s.fresh = false; });
+}
+function setSens(i) {
+  sensitivity = i;
+  $$("#sens button").forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+}
+$$("#sens button").forEach((b, i) => { b.onclick = () => { setSens(i); if (!recording && shots.length) $("#astat").textContent = "Run it again to see the difference."; }; });
+function chatter(line) {
+  const p = document.createElement("p");
+  p.textContent = CHAT[line % CHAT.length];
+  $("#chat").append(p);
+}
+async function startShow() {
+  const id = ++showId, pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  recording = true;
+  shots = [];
+  drawShots();
+  $("#tidy").disabled = true;
+  $("#play").textContent = "Stop auto-capture";
+  $("#win").classList.add("on");
+  $("#chat").replaceChildren();
+  setMood("rec");
+  $("#astat").textContent = "Watching the part inside the red line.";
+  let changed = 0, line = 0;
+  for (const step of STEPS) {
+    $("#live").innerHTML = slide(step);
+    $("#clock").textContent = [3600, 60, 1].map((d) => two(Math.floor(step[3] / d) % 60)).join(":");
+    chatter(line++);
+    chatter(line++);
+    changed += step[2];
+    await pause(850);
+    if (id !== showId) return;
+    if (changed >= SHARES[sensitivity]) {
+      shots.push({ step, name: `${String(shots.length + 1).padStart(3, "0")} ${stamp(step[3])}.png`, fresh: true });
+      changed = 0;
+      drawShots();
+      $("#astat").textContent = `Saved ${shots.length}. It waited for the slide to hold still first.`;
+    } else $("#astat").textContent = "One more bullet. Too small a change to save at this setting.";
+    await pause(1050);
+    if (id !== showId) return;
+  }
+  stopShow(true);
+}
+function stopShow(over) {
+  showId++;
+  recording = false;
+  setMood("snip");
+  $("#win").classList.remove("on");
+  $("#play").textContent = "Run it again";
+  $("#tidy").disabled = shots.length < 2;
+  $("#astat").textContent = `${over ? "Webinar over" : "Stopped"}. ${shots.length} ${shots.length === 1 ? "shot" : "shots"} saved.${over && sensitivity ? " One slide was caught more than once as it filled up, so try Tidy." : ""}`;
+  drawTree();
+}
+$("#play").onclick = () => (recording ? stopShow() : startShow());
+/* A shot is set aside when the next one shows everything it showed. Same rule as the app. */
+function tidy() {
+  let moved = 0;
+  shots.forEach((s, i) => {
+    const next = shots[i + 1];
+    if (next && next.step[0] === s.step[0] && next.step[1] >= s.step[1]) { s.aside = s.fresh = true; moved++; }
+  });
+  drawShots();
+  drawTree();
+  $("#tidy").disabled = true;
+  tell(moved ? `Moved ${moved} of ${shots.length} into “Set aside”. Nothing was deleted.` : "Nothing to tidy: no slide was a fuller version of the one before it.", 6000);
+}
+$("#tidy").onclick = tidy;
+
+/* ---------- Mark it up ---------- */
+const pad = $("#pad"), ink = pad.getContext("2d");
+const COLORS = { Red: "#e81123", Black: "#000000", Blue: "#005adc" }, TOOLS = ["Pen", "Highlighter", "Box", "Circle", "Arrow", "Text"], SIZES = { Thin: 1, Medium: 2.5, Thick: 5 };
+const pick = { color: "Red", tool: "Pen", size: "Medium" };
+let current = null, mark = null;
+function toolbar() {
+  const group = (key, names) => `<div role="group" aria-label="${key}">${names.map((n) => `<button type="button" data-g="${key}" data-v="${n}" aria-pressed="${pick[key] === n}"${key === "color" ? ` class="c" style="--c:${COLORS[n]}"` : ""}>${n}</button>`).join("")}</div>`;
+  $("#tools").innerHTML = group("color", Object.keys(COLORS)) + group("tool", TOOLS) + group("size", Object.keys(SIZES)) + '<div><button type="button" id="undo">Undo</button><button type="button" id="clear">Remove all</button></div>';
+}
+$("#tools").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.id === "undo") return undo();
+  if (b.id === "clear") return clearMarks();
+  pick[b.dataset.g] = b.dataset.v;
+  toolbar();
+  $(`#tools [data-v="${b.dataset.v}"]`).focus({ preventScroll: true });
+};
+function board(s) {
+  $("#type")?.remove();
+  current = s;
+  pad.width = s.base.width;
+  pad.height = s.base.height;
+  redraw();
+}
+function drawMark(c, m, unit) {
+  const a = m.pts[0], b = m.pts.at(-1);
+  c.save();
+  c.strokeStyle = c.fillStyle = m.tool === "Highlighter" ? "rgba(255,235,0,.43)" : COLORS[m.color];
+  c.lineWidth = unit * SIZES[m.size] * (m.tool === "Highlighter" ? 6 : 1);
+  c.lineCap = c.lineJoin = "round";
+  c.beginPath();
+  if (m.tool === "Text") {
+    c.font = `700 ${unit * 20}px "Segoe UI",sans-serif`;
+    c.textBaseline = "top";
+    c.fillText(m.text, a.x, a.y);
+  } else if (m.tool === "Box") c.rect(a.x, a.y, b.x - a.x, b.y - a.y);
+  else if (m.tool === "Circle") c.ellipse((a.x + b.x) / 2, (a.y + b.y) / 2, Math.abs(b.x - a.x) / 2, Math.abs(b.y - a.y) / 2, 0, 0, 7);
+  else if (m.tool === "Arrow") {
+    const angle = Math.atan2(b.y - a.y, b.x - a.x), h = unit * (8 + SIZES[m.size] * 3);
+    c.moveTo(a.x, a.y);
+    c.lineTo(b.x, b.y);
+    for (const d of [2.6, -2.6]) { c.moveTo(b.x, b.y); c.lineTo(b.x + Math.cos(angle + d) * h, b.y + Math.sin(angle + d) * h); }
+  } else m.pts.forEach((p) => c.lineTo(p.x, p.y));
+  if (m.tool !== "Text") c.stroke();
+  c.restore();
+}
+function render(c, s, live) {
+  c.drawImage(s.base, 0, 0);
+  const unit = Math.max(1.5, s.base.width / 420);
+  (live ? [...s.marks, live] : s.marks).forEach((m) => drawMark(c, m, unit));
+}
+const redraw = () => { if (current) { ink.clearRect(0, 0, pad.width, pad.height); render(ink, current, mark); } };
+const changed = () => { redraw(); drawTree(); };
+const undo = () => { if (current) { current.marks.pop(); changed(); } };
+function clearMarks() {
+  if (!current?.marks.length) return;
+  current.marks = [];
+  changed();
+  tell("All marks removed. The snip is as you took it.");
+}
+const onPad = (e) => { const r = pad.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * pad.width, y: ((e.clientY - r.top) / r.height) * pad.height }; };
+pad.addEventListener("pointerdown", (e) => {
+  if (!current || e.button) return;
+  e.preventDefault();
+  if (pick.tool === "Text") return typeAt(e);
+  mark = { ...pick, pts: [onPad(e)] };
+  pad.setPointerCapture(e.pointerId);
+});
+pad.addEventListener("pointermove", (e) => { if (mark) { mark.pts.push(onPad(e)); redraw(); } });
+["pointerup", "pointercancel"].forEach((n) => pad.addEventListener(n, () => {
+  if (!mark) return;
+  if (mark.pts.length > 1) current.marks.push(mark);
+  mark = null;
+  changed();
+}));
+function typeAt(e) {
+  $("#type")?.blur();
+  const r = $("#board").getBoundingClientRect(), at = onPad(e), entry = document.createElement("input");
+  let over = false;
+  entry.id = "type";
+  entry.setAttribute("aria-label", "Text to add");
+  Object.assign(entry.style, { color: COLORS[pick.color], left: Math.max(0, Math.min(e.clientX - r.left, r.width - 200)) + "px", top: e.clientY - r.top - 4 + "px" });
+  const done = (keep) => {
+    if (over) return;
+    over = true;
+    const text = entry.value.trim();
+    entry.remove();
+    if (keep && text) { current.marks.push({ ...pick, text, pts: [at] }); changed(); }
+  };
+  entry.onkeydown = (k) => { if (k.key === "Enter") done(true); if (k.key === "Escape") done(false); };
+  entry.onblur = () => done(true);
+  $("#board").append(entry);
+  setTimeout(() => entry.focus({ preventScroll: true }));
+}
+async function flashOk(b, text) {
+  const was = b.dataset.was ??= b.textContent;
+  b.textContent = "✓ " + text;
+  b.classList.add("ok");
+  await new Promise((r) => setTimeout(r, 1800));
+  b.textContent = was;
+  b.classList.remove("ok");
+}
+const png = () => new Promise((r) => pad.toBlob(r, "image/png"));
+$("#save").onclick = async (e) => {
+  const b = e.currentTarget, a = document.createElement("a");
+  a.href = URL.createObjectURL(await png());
+  a.download = current.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  flashOk(b, "Sent to your downloads");
+};
+$("#copy").onclick = async (e) => {
+  const b = e.currentTarget;
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": png() })]);
+    flashOk(b, "Copied, paste it anywhere");
+  } catch { tell("This browser won’t let the page copy a picture. Use Save as instead."); }
+};
+
+/* ---------- Files ---------- */
+const PARTS = { time: "When you took it: hours, minutes, seconds. Files sort themselves.", title: "The window it came from, so you can search for it later.", num: "The order they were taken in.", since: "Time since you pressed start. Line it up with the transcript of the same webinar." };
+const part = (k, t) => `<span class="dfn" data-tip="${PARTS[k]}">${t}</span>`;
+const SHEET = '<svg viewBox="0 0 320 200" role="img" aria-label="A spreadsheet with one cell boxed in red"><path fill="#fff" d="M0 0h320v200H0z"/><path fill="#109648" d="M0 0h320v26H0z"/><path stroke="#c9d8cf" stroke-width="2" d="M0 58h320M0 90h320M0 122h320M0 154h320M90 26v174M168 26v174M246 26v174"/><path fill="#2b1038" d="M12 38h58v8H12zM12 70h44v8H12zM12 102h62v8H12zM12 134h50v8H12zM186 70h40v8h-40zM186 102h34v8h-34zM186 134h46v8h-46z"/><path fill="none" stroke="#e81123" stroke-width="5" d="M172 93h70v26h-70z"/></svg>';
+const SAMPLE = [{ step: STEPS[0], name: "001 +00h00m01s.png" }, { step: STEPS[3], name: "002 +00h07m02s.png" }];
+let chosen = "budget";
+const closed = new Set();
+function drawTree() {
+  const d = new Date(), month = `${d.getFullYear()}-${two(d.getMonth() + 1)}`, day = `${month}-${two(d.getDate())}`, web = shots.length ? shots : SAMPLE;
+  const dir = (id, name, inner) => `<li><button class="d" type="button" data-d="${id}" aria-expanded="${!closed.has(id)}">${name}</button><ul>${inner}</ul></li>`;
+  const file = (id, name) => `<li><button type="button" data-f="${id}"${id === chosen ? ' aria-current="true"' : ""}><span>${name}</span></button></li>`;
+  const byWindow = (id, name) => file(id, part("time", name.slice(0, 8)) + " " + part("title", name.slice(9, -4)) + ".png");
+  const byOrder = (s) => file("w" + web.indexOf(s), part("num", s.name.slice(0, 3)) + " " + part("since", s.name.slice(4, -4)) + ".png");
+  const aside = web.filter((s) => s.aside).map(byOrder).join("");
+  const today = byWindow("budget", "14-07-32 Budget.png") + snips.map((s, i) => byWindow("s" + i, s.name)).join("");
+  const session = web.filter((s) => !s.aside).map(byOrder).join("") + (aside && dir("aside", "Set aside", aside));
+  $("#tree").innerHTML = `<ul>${dir("root", "Pictures\\Snips\\" + month, dir("day", day, today) + dir("web", day + " AI Webinar", session))}</ul>`;
+  preview(web);
+}
+function preview(web) {
+  const v = $("#view"), i = +chosen.slice(1), s = snips[i];
+  if (chosen[0] === "s" && s) {
+    const c = document.createElement("canvas"), p = document.createElement("p");
+    c.width = s.base.width;
+    c.height = s.base.height;
+    render(c.getContext("2d"), s);
+    p.textContent = i ? "One of yours. It’s only in this browser tab, and closing the tab removes it." : "The sunset at the top of this page.";
+    v.replaceChildren(c, p);
+  } else if (chosen[0] === "w" && web[i]) v.innerHTML = slide(web[i].step) + "<p>From the pretend webinar. In the app you’d see the whole window, chat included.</p>";
+  else v.innerHTML = SHEET + "<p>A made-up spreadsheet, marked up in red.</p>";
+}
+$("#tree").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const { d, f } = b.dataset;
+  if (d) closed.has(d) ? closed.delete(d) : closed.add(d);
+  else {
+    chosen = f;
+    if (f[0] === "s") board(snips[+f.slice(1)]);
+  }
+  drawTree();
+  $(d ? `[data-d="${d}"]` : `[data-f="${f}"]`).focus({ preventScroll: true });
+};
+
+/* ---------- Beach balls, and numbers that get snipped ---------- */
+$$(".ball").forEach((b) => {
+  const push = () => { b.classList.remove("dunk"); b.getBoundingClientRect(); b.classList.add("dunk"); };
+  b.onclick = push;
+  b.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); push(); } };
+  b.addEventListener("animationend", (e) => { if (e.target === b) b.classList.remove("dunk"); });
+});
+const facts = $$(".fact");
+const watch = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  watch.unobserve(e.target);
+  setTimeout(() => e.target.classList.add("snap"), calm.matches ? 0 : facts.indexOf(e.target) * 170);
+}), { threshold: 0.5 });
+facts.forEach((f) => watch.observe(f));
+
+$("#live").innerHTML = slide(STEPS[0]);
+[8, 0, 3].forEach(chatter);
+toolbar();
+drawShots();
+drawTree();
+drawBox(START);
+snip(START, "14-09-05 Miami sunset.png");
+(document.fonts?.ready ?? Promise.resolve()).then(opening);
+}</script>
+</body></html>
