@@ -19,13 +19,21 @@ jobs:
       - name: Scan it with Microsoft Defender
         shell: powershell
         run: ./.github/defender-scan.ps1 -Files "$env:LOCALAPPDATA/MoSnip/MoSnip.exe"; exit $LASTEXITCODE
-      - name: It's still running
+      - name: It runs and stays running
         shell: powershell
         run: |
-          Start-Sleep 5
-          $p = Get-Process MoSnip -ErrorAction SilentlyContinue
-          if (-not $p) { "FAIL  MoSnip isn't running"; exit 1 }
-          "PASS  running, private memory {0:N0} MB" -f ($p.PrivateMemorySize64 / 1MB)
+          "INFO  still up from the install step: $([bool](Get-Process MoSnip -ErrorAction SilentlyContinue))"
+          Get-Process MoSnip -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep 1
+          $p = Start-Process "$env:LOCALAPPDATA/MoSnip/MoSnip.exe" -PassThru
+          Start-Sleep 12
+          if ($p.HasExited) {
+            "FAIL  MoSnip closed by itself, code $($p.ExitCode)"
+            Get-WinEvent -FilterHashtable @{ LogName = 'Application'; StartTime = (Get-Date).AddMinutes(-10) } -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'MoSnip' } | Select-Object -First 3 -ExpandProperty Message
+            exit 1
+          }
+          $p.Refresh()
+          "PASS  still running after 12 seconds, private memory {0:N0} MB" -f ($p.PrivateMemorySize64 / 1MB)
           foreach ($f in [Environment]::GetFolderPath('Desktop'), [Environment]::GetFolderPath('Programs')) {
             if (-not (Test-Path (Join-Path $f 'MoSnip.lnk'))) { "FAIL  no shortcut in $f"; exit 1 }
           }
